@@ -794,8 +794,18 @@
   async function refreshStatus() {
     const t0 = performance.now();
     try {
-      const res = await fetch('/api/info', { cache: 'no-store' });
-      const info = await res.json();
+      let info;
+      try {
+        const res = await fetch('/api/info', { cache: 'no-store' });
+        if (!res.ok) throw new Error('no /api/info');
+        info = await res.json();
+      } catch (_) {
+        // older backend without /api/info: fall back to /ping
+        const res2 = await fetch('/ping', { cache: 'no-store' });
+        if (!res2.ok) throw new Error('ping failed');
+        const pj = await res2.json();
+        info = { activeSessions: pj.activeSessions, database: /^connected/.test(pj.database || '') ? 'connected' : 'disconnected' };
+      }
       const ms = Math.round(performance.now() - t0);
       $('liveDot').className = 'dot on';
       $('liveText').textContent = 'Online';

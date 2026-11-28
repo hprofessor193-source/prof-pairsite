@@ -1,8 +1,10 @@
 {
   "rewrites": [
-    { "source": "/code", "destination": "https://YOUR-APP.up.railway.app/code" },
-    { "source": "/disconnect", "destination": "https://YOUR-APP.up.railway.app/disconnect" },
-    { "source": "/status", "destination": "https://YOUR-APP.up.railway.app/status" },
-    { "source": "/api/:path*", "destination": "https://YOUR-APP.up.railway.app/api/:path*" }
+    { "source": "/code", "destination": "https://professor-md-production.up.railway.app/code" },
+    { "source": "/disconnect", "destination": "https://professor-md-production.up.railway.app/disconnect" },
+    { "source": "/status", "destination": "https://professor-md-production.up.railway.app/status" },
+    { "source": "/ping", "destination": "https://professor-md-production.up.railway.app/ping" },
+    { "source": "/active", "destination": "https://professor-md-production.up.railway.app/active" },
+    { "source": "/api/:path*", "destination": "https://professor-md-production.up.railway.app/api/:path*" }
   ]
 }
